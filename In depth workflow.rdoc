@@ -1,27 +1,29 @@
-TLSNotary workflow:
+ TLSNotary workflow:
 
-OR == AuditOR. 
-EE == AuditEE.
-FF == Firefox broser
-PMS == TLS pre-master secret
-MS == TLS master secret
-EK == expanded keys
-EPMS == RSA-encrypted PMS. Calculated jointly by OR&EE in such a way that neither learns the other's PMS half.  
-N == website's RSA public key modulus
-E == website's RSA public key exponent (always 65537)
-AS == (audited site) the site for which we are performing the audit
-RS == (reliable site) one of the hard-coded sites that is used to check EPMS for any zeroes in padding. If the site responds with a TLS alert during TLS handshake, EPMS is re-calculated by EE&OR until the site responds with no error.
-P_hash == either P_md5 or P_sha1 - a value described in RFC 2246 5. HMAC and the pseudorandom function
-TLS handshake terms:
-CR == client random
-SR == server random
-CH == client hello
-SH == server hello
-CERT == certificate
-CKE == client key exchange
-CCS == change cipher spec
-CF == client finished
-SF == server finished
+ General terms:
+ OR == AuditOR. 
+ EE == AuditEE.
+ FF == Firefox broser
+ N == website's RSA public key modulus
+ E == website's RSA public key exponent (always 65537)
+ AS == (audited site) the site for which we are performing the audit
+ RS == (reliable site) one of the hard-coded sites that is used to check EPMS for any zeroes in padding. If the site responds with a TLS  alert during TLS handshake, EPMS is re-calculated by EE&OR until the site responds with no error.
+ 
+ TLS terms:
+ PMS == TLS pre-master secret
+ MS == TLS master secret
+ EK == expanded keys
+ EPMS == RSA-encrypted PMS. Calculated jointly by OR&EE in such a way that neither learns the other's PMS half.  
+ P_hash == either P_md5 or P_sha1 - a value described in RFC 2246 5. HMAC and the pseudorandom function
+ CR == client random
+ SR == server random
+ CH == client hello
+ SH == server hello
+ CERT == certificate
+ CKE == client key exchange
+ CCS == change cipher spec
+ CF == client finished
+ SF == server finished
 
  OR and EE exchange their communication keys
  EE establishes a connection to OR and gives OR both N and E of RS
@@ -66,4 +68,3 @@ SF == server finished
  
  
   
-
