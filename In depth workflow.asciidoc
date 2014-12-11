@@ -25,6 +25,7 @@
  CH == client hello
  SH == server hello
  CERT == certificate
+ SHD == server hello done
  CKE == client key exchange
  CCS == change cipher spec
  CF == client finished
@@ -40,7 +41,7 @@
  
  Making sure that RSA-padded PMS has no zeroes in the padding:
  
- EE sends to RS a hard-coded CH with only AES CS and gets SH and CERT
+ EE sends to RS a hard-coded CH with only AES CS and gets SH,CERT,SHD
  EE sends to OR both CR and SR for the RS
  OR sends back his RSA-encrypted half of PMS and P_hash for MS
  EE creates EPMS, MS, EK and sends CKE,CCS and CF to RS
@@ -52,7 +53,7 @@
  
  EE sends to OR AS's N and E
  OR responds with his RSA-encrypted half of PMS
- EE sends to AS CH and gets SH and CERT
+ EE sends to AS CH and gets SH,CERT,SHD
  EE checks that CERT matches that certificate which FF provided earlier
 	(this is because we dont know how to validate CERT in Python)
  EE constructs CKE giving him all client handshake messages needed
