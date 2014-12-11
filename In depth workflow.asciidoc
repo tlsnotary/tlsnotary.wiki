@@ -69,6 +69,7 @@
 	this point. EE will mac-check SF later after EE makes a commitment 
 	to server response.
  EE sends a request to AS and receives the response
+ The response consists of TLS Application Data records as well as TLS alerts 
  EE sends to OR a commitment for the response and OR releases P_hash for MS
  EE now has the full MS and EK
  EE decrypts & checks MAC on SF
