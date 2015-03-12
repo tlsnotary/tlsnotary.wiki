@@ -2,10 +2,11 @@ It was proposed that the auditee also passes the server cert to the auditor, in 
 It turns out that FF has no straightforward functionality of importing a webserver certificate.
 
 
-The Certificate Manager's Servers tab functions this way acc to a chat on mozilla.org's #security
-<dveditz> when you import a cert Firefox thinks you're trying to import a root certificate
-<dveditz> because we don't need to import server certs
-<dveditz> and then that server cert won't have the CA=true bits internally so you won't be able to set trust bits on it
+The Certificate Manager's Servers tab functions this way acc to a chat on mozilla.org's #security  
+dveditz> when you import a cert Firefox thinks you're trying to import a root certificate  
+dveditz> because we don't need to import server certs  
+dveditz> and then that server cert won't have the CA=true bits internally so you won't be able to 
+set trust bits on it
 
 
 Because it becomes impossible to set the certificate as trusted even through API calls, FF will refuse to even begin validating the cert.
