@@ -80,8 +80,8 @@
  EE uploads the sever response, P_hash for MS and IV for application 
 	data to a filelocker site and sends link to OR who downloads it
  (IV for app data is needed because the IV from EK is used for 
-	encrypting CVD. It is debatable whether we should send app.data IV
-	as we do now or just send CVD)
+	encrypting SVD. It is debatable whether we should send app.data IV
+	as we do now or just send SVD)
  OR constructs full MS and EK, decrypts the response and mac-checks it.
  OR checks that AS's N and E provided earlier by EE indeed belong to AS.
  
